@@ -8,8 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: unsafe (expression inside run)
-        run: echo "title: ${{ github.event.pull_request.title }}"
+        run: |
+          echo "title=${{ github.event.pull_request.title }}"
       - name: safe (via env)
         env:
           TITLE: ${{ github.event.pull_request.title }}
-        run: echo "title: $TITLE"
+        run: |
+          echo "title=$TITLE"
