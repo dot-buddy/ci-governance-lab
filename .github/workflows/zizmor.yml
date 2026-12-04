@@ -1,0 +1,17 @@
+name: zizmor
+on:
+  pull_request:
+    branches: [main]
+permissions: {}
+jobs:
+  zizmor:
+    name: zizmor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: zizmor (offline, fail on any finding)
+        run: pipx run zizmor==1.33.1 --offline --format plain .github/workflows
